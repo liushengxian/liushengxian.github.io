@@ -129,7 +129,8 @@
     <h2 id="问题背景">问题背景</h2>
 <p>这周在帮助b哥完成他的项目前端的时候遇到了一个有趣的问题。</p>
 <p>先介绍下背景，这是一个企业内即时通讯工具，主要的页面布局，从上往下依次包括消息列表、选择面板、操作栏、输入框。</p>
-<p><img src="https://misanya-1252867445.cos.ap-shanghai.myqcloud.com/screenshot9527.png" alt="Screenshot"></p>
+<p><img src="https://misanya-1252867445.cos.ap-shanghai.myqcloud.com/screenshot9527.png?imageMogr2/auto-orient/thumbnail/840x640%3E" alt="Screenshot" loading="lazy" decoding="async" data-original="https://misanya-1252867445.cos.ap-shanghai.myqcloud.com/screenshot9527.png">
+</p>
 <h2 id="初次尝试dom结构调整">初次尝试：DOM结构调整</h2>
 <p>在一开始的时候，b哥提出的问题在于如何修改CSS让选择面板正确的渲染到操作栏的上方而不是下面。</p>
 <p>这个我想到的当然是直接修改dom结构，何必要用CSS来实现呢，很快就实现了这个需求。</p>
@@ -172,6 +173,23 @@
 <p>在我们的案例中，这正是解决渲染延迟问题的关键 - 确保滚动操作发生在浏览器绘制之前，而不是之后。这种精确的时机控制是React hooks提供给我们的强大工具之一。</p>
 
   </div>
+
+  
+    <dialog class="image-viewer" aria-label="图片预览">
+  <div class="image-toolbar">
+    <a target="_blank" rel="noopener">查看原图 ↗</a>
+    <button type="button" class="image-close" aria-label="关闭" autofocus>×</button>
+  </div>
+  <img alt="">
+  <div class="image-controls">
+    <button type="button" class="image-prev" aria-label="上一张">‹</button>
+    <span role="status"></span>
+    <button type="button" class="image-next" aria-label="下一张">›</button>
+  </div>
+</dialog>
+<script async src="/js/image-viewer.js"></script>
+
+  
 
   <nav class="post-nav" aria-label="文章导航">
     

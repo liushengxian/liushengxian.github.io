@@ -206,7 +206,6 @@ h3 { font-size: 1.25rem; }
 .post-content h4 { margin: 1.6em 0 .5em; font-size: 1.05rem; }
 .post-content ul, .post-content ol { margin: 0 0 1.4em; padding-left: 1.6em; }
 .post-content li { margin: .35em 0; }
-.post-content img { margin: 1.6em auto; border-radius: var(--radius-sm); }
 .post-content blockquote {
   margin: 1.6em 0; padding: .4em 1.2em; border-left: 3px solid var(--accent);
   background: var(--accent-soft); border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
@@ -220,6 +219,45 @@ h3 { font-size: 1.25rem; }
 .post-content th, .post-content td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; }
 .post-content th { background: var(--code-bg); font-weight: 600; }
 .post-content del { color: var(--text-muted); }
+
+/* ---- post images ---- */
+.post-content img, .post-content .image-link {
+  max-width: min(75%, 420px); margin: 1.4em auto; border-radius: var(--radius-sm);
+}
+.post-content img { max-height: min(70vw, 320px); }
+.post-content .image-link {
+  display: block; width: fit-content; border: 0; cursor: zoom-in;
+}
+.post-content .image-link.loading { width: 100%; aspect-ratio: 3 / 2; background: var(--border); }
+.post-content .image-link img { max-width: 100%; margin: 0; transition: opacity .15s ease; }
+.post-content .image-link:hover img { opacity: .85; }
+.post-content .image-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* ---- full-size image viewer ---- */
+html:has(.image-viewer[open]) { overflow: hidden; }
+.image-viewer:not([open]) { display: none; }
+.image-viewer {
+  width: 100%; height: 100%; max-width: none; max-height: none;
+  padding: 8px 0; border: 0; background: transparent; color: #fff; cursor: zoom-out;
+}
+.image-viewer::backdrop { background: rgba(10, 12, 16, .93); }
+.image-viewer[open] {
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; place-items: center; gap: 8px;
+}
+.image-viewer img { max-height: 100%; min-height: 0; min-width: 0; object-fit: contain; }
+.image-toolbar, .image-controls {
+  display: flex; align-items: center; gap: 12px; padding: 0 16px; font-size: .9rem; cursor: auto;
+}
+.image-toolbar { width: 100%; justify-content: space-between; }
+.image-toolbar a { color: inherit; padding: 8px; }
+.image-toolbar a:hover { text-decoration: underline; }
+.image-viewer button {
+  flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+  font: 28px/1 var(--font-sans); color: inherit; background: rgba(255, 255, 255, .1); cursor: pointer;
+}
+.image-viewer button:hover { background: rgba(255, 255, 255, .22); }
+.image-controls { max-width: 100%; }
+.image-controls span { text-align: center; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 
 /* ---- code ---- */
 .post-content code, .post-content pre { font-family: var(--font-mono); }

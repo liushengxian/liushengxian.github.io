@@ -127,9 +127,11 @@
     <h3 id="记录一个jquery的bug的查找过程">记录一个jQuery的bug的查找过程</h3>
 <p>想写这个也是觉得无聊。而且想起了那个巨硬工程师gay里gay气的丑恶嘴脸。虽然是很无聊的一个bug，但是还是拿来记录一下吧。</p>
 <h4 id="发现问题">发现问题</h4>
-<p><img src="/post/imgs/bug-01.png" alt="问题截图"></p>
+<p><img src="/post/imgs/bug-01.png" alt="问题截图" loading="lazy" decoding="async">
+</p>
 <p>这个问题是由我司的测试小姐姐们提出来的。在IE9上面我们的侧边评论栏的评论无论内容多少都会被折叠。首先到IE9上面去查看DOM结构，发现如下的内嵌style：</p>
-<p><img src="/post/imgs/bug-03.png" alt="有问题的DOM结构"></p>
+<p><img src="/post/imgs/bug-03.png" alt="有问题的DOM结构" loading="lazy" decoding="async">
+</p>
 <p>很明显，不知道是谁给添加了一个line-height:3px的限制。</p>
 <h4 id="定位问题">定位问题</h4>
 <p>在PHPStorm里搜索这个评论列表的id，翻来翻去定位到了以下的这个方法：</p>
@@ -144,8 +146,10 @@ $dom.each(function (index) {
 </code></pre>
 <h4 id="找到问题">找到问题</h4>
 <p>看到最后那行的$domLineHeight * 3，我想大概大家也明白了。因为获取的LineHeight可能是没有单位的1，乘以3加上px就添加到了那上面了。所以在代码里添加上面那一行控制台输出测试下，在IE9/Chrome上面分别得到以下结果：</p>
-<p><img src="/post/imgs/bug-02.png" alt="IE9的控制台输出"></p>
-<p><img src="/post/imgs/bug-04.png" alt="Chrome的控制台输出"></p>
+<p><img src="/post/imgs/bug-02.png" alt="IE9的控制台输出" loading="lazy" decoding="async">
+</p>
+<p><img src="/post/imgs/bug-04.png" alt="Chrome的控制台输出" loading="lazy" decoding="async">
+</p>
 <p>果然如我们所推理的，在IE9下面输出的是不带单位的数字，而我们代码里默认返回值以px为单位的。</p>
 <p><a href="https://bugs.jquery.com/ticket/13472">JQuery Bug Report</a></p>
 <h4 id="解决问题">解决问题</h4>
@@ -155,6 +159,23 @@ $dom.each(function (index) {
 <p>总结个毛啊 有啥好总结的。</p>
 
   </div>
+
+  
+    <dialog class="image-viewer" aria-label="图片预览">
+  <div class="image-toolbar">
+    <a target="_blank" rel="noopener">查看原图 ↗</a>
+    <button type="button" class="image-close" aria-label="关闭" autofocus>×</button>
+  </div>
+  <img alt="">
+  <div class="image-controls">
+    <button type="button" class="image-prev" aria-label="上一张">‹</button>
+    <span role="status"></span>
+    <button type="button" class="image-next" aria-label="下一张">›</button>
+  </div>
+</dialog>
+<script async src="/js/image-viewer.js"></script>
+
+  
 
   <nav class="post-nav" aria-label="文章导航">
     
